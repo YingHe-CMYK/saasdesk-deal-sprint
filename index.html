@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaSDesk — 48h 限时实盘撮合 · 已核验出海盈利微 SaaS 与 AI 资产</title>
+  <meta name="description" content="专注 $8K–$45K 出海盈利微 SaaS、AI 垂直工具与浏览器插件的 48 小时限时集中撮合盘口。10 分钟实时后台录屏核验，卖方 0 佣金、自设保密底价，100% 通过 Escrow.com 14 天验收交割。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部合规与运行模式提示条 -->
+  <div id="modeBanner" class="mode-banner">
+    <div class="container mode-banner-inner">
+      <span class="pulse-dot"></span>
+      <span id="modeBannerText">
+        <strong>Wave 1 实盘撮合系统已上线</strong> · 交易解锁与卖方 0 佣金上盘请直连专席邮箱 <strong>connect@loka.cash</strong>（资产交割 100% 走 Escrow.com）
+      </span>
+      <a href="#live-sprint" class="banner-link">直达实盘 →</a>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">SD</span>
+        <span class="brand-name">SaaSDesk</span>
+        <span class="brand-tag">48h Deal Sprint</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#live-sprint" data-i18n="nav_live">本期实盘</a>
+        <a href="#pricing-tiers" data-i18n="nav_rules">交易席位与规则</a>
+        <a href="#market-comps" data-i18n="nav_comps">15 家免费估值对标</a>
+        <a href="#escrow-trust" data-i18n="nav_trust">10 分钟验真与交割</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost btn-sm" type="button">EN / 中文</button>
+        <button id="openSellerModalBtn" class="btn btn-outline btn-sm" type="button" data-i18n="btn_sell">卖方 0 佣金上盘</button>
+        <button id="openBuyerSeatBtn" class="btn btn-primary btn-sm" type="button" data-i18n="btn_seat">开通买方席位</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 首屏 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="badge-live">● WAVE 1 · 48H PRIVATE DEAL SPRINT</span>
+          <span class="eyebrow-sub">100% 纯交易撮合 · Settlement via Escrow.com</span>
+        </div>
+
+        <h1 data-i18n="hero_title">
+          跳过 0-1 冷启动，<br />
+          <span class="text-gradient">48 小时直连核验真盈利</span> 出海微 SaaS
+        </h1>
+
+        <p class="hero-desc" data-i18n="hero_desc">
+          专注 <strong>$8,000 – $45,000</strong> 区间盈利出海微 SaaS、AI 垂直工具与浏览器/Shopify 插件。每家在架标的均通过 <strong>10 分钟实时共享屏幕刷新核验</strong>（查近 6 月 Stripe 净收、近 90 天退款/拒付率、GA4 自然流量与 API 成本），拒绝截图盘与纯买量虚胖盘。
+        </p>
+
+        <div class="hero-cta">
+          <a href="#live-sprint" class="btn btn-primary btn-lg" data-i18n="cta_view">查看 Wave 1 实盘标的</a>
+          <a href="#market-comps" class="btn btn-outline btn-lg" data-i18n="cta_comps">免费查 15 家市场估值对标</a>
+        </div>
+
+        <div class="trust-pills">
+          <div class="trust-pill">✅ 卖方 0% 佣金 · 自设保密底价</div>
+          <div class="trust-pill">✅ 100% 通过 Escrow.com 14 天验收交割</div>
+          <div class="trust-pill">✅ 平台零触碰收购本金 · 12h 卖方响应承诺</div>
+        </div>
+      </div>
+
+      <!-- 右侧实时撮合倒计时与交易盘口概览卡片 -->
+      <div class="sprint-hud">
+        <div class="hud-header">
+          <span class="hud-title">WAVE 1 限时集中撮合倒计时</span>
+          <span class="hud-status">🟢 开放出价中</span>
+        </div>
+
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="cd-box"><span id="cdDays" class="cd-num">02</span><span class="cd-label">DAYS</span></div>
+          <div class="cd-box"><span id="cdHours" class="cd-num">00</span><span class="cd-label">HRS</span></div>
+          <div class="cd-box"><span id="cdMins" class="cd-num">00</span><span class="cd-label">MIN</span></div>
+          <div class="cd-box"><span id="cdSecs" class="cd-num">00</span><span class="cd-label">SEC</span></div>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-metric">
+            <span class="hm-label">单标核验解锁与直连出价</span>
+            <span class="hm-val mono">$49 <small>中标全抵佣金</small></span>
+          </div>
+          <div class="hud-metric">
+            <span class="hm-label">48h 排他锁盘协调执行费</span>
+            <span class="hm-val mono">$99 <small>中标全抵佣金</small></span>
+          </div>
+          <div class="hud-metric">
+            <span class="hm-label">季度认证买方交易席位</span>
+            <span class="hm-val mono">$200 <small>72h内支持$49补$151升级</small></span>
+          </div>
+          <div class="hud-metric">
+            <span class="hm-label">资产过户成交协调费</span>
+            <span class="hm-val mono">5% 买方 / 0% 卖方</span>
+          </div>
+        </div>
+
+        <button id="hudQuickEnterBtn" class="btn btn-primary btn-block" type="button">
+          登记买方预算 · 立即入场看实盘 →
+        </button>
+        <p class="hud-foot">
+          注：寻找 <strong>$100K+</strong> 传统中小微企业整体并购？<button id="openEnterpriseBtn" class="link-btn" type="button">点此 30 秒静态备案（0 前置费）</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心模块一：Wave 1 实盘撮合盘口 -->
+  <section id="live-sprint" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">LIVE DEAL DESK · 脱敏核心指标 100% 免费查阅</span>
+          <h2>本期 48h 限时实盘撮合标的（Wave 1）</h2>
+          <p class="section-sub">
+            为保护卖家隐私不被同行抄站，并确保卖家 12 小时内只回复严肃买家：真实域名、10 分钟打码实时后台核验录屏及直连出价通道在支付 <strong>$49 通行证</strong> 或开通 <strong>$200 季度席位</strong> 后自动发至您的邮箱。
+          </p>
+        </div>
+        <div class="head-stats">
+          <div class="stat-chip">
+            <span class="stat-k">核验标准</span>
+            <span class="stat-v">近 6 月实屏刷新 · 净利率 ≥ 65%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="liveDealsGrid" class="deals-grid">
+        <!-- 动态渲染自 data/live_deals.json -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心模块二：100% 纯交易收费阶梯（合规命名，零报告感） -->
+  <section id="pricing-tiers" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">TRANSPARENT TRANSACTION FEES · 100% 纯交易驱动</span>
+          <h2>清晰透明的买方交易通行证与交割规则</h2>
+          <p class="section-sub">不卖课程、不卖资料，所有费用 100% 绑定实盘验证、直连出价与排他锁盘协调；最终收购款 100% 经由独立第三方 <strong>Escrow.com</strong> 托管交割。</p>
+        </div>
+      </div>
+
+      <div class="tiers-grid">
+        <!-- Tier 1: $49 -->
+        <div class="tier-card">
+          <div class="tier-top">
+            <span class="tier-badge">单标直连首选</span>
+            <h3>Single-Deal Verified Access & Direct Offer Pass</h3>
+            <div class="tier-price mono">$49 <span>/ 单标（约 ¥350）</span></div>
+          </div>
+          <ul class="tier-list">
+            <li>✅ 自动解锁该标真实线上域名与产品链接</li>
+            <li>✅ 观看 10 分钟实时后台核验录屏（Stripe/GA4/API 账单）</li>
+            <li>✅ 开启卖家 12h 响应直连问答与正式出价通道</li>
+            <li>✅ <strong>中标成交 100% 全额抵扣</strong>买方 5% 交割协调费</li>
+            <li>✅ <strong>72 小时内补差价 $151</strong> 可无痛升级季度买方席位</li>
+          </ul>
+          <button class="btn btn-outline btn-block tier-action-btn" data-sku="single_pass_49" type="button">
+            选择 $49 单标通行证
+          </button>
+        </div>
+
+        <!-- Tier 2: $99 -->
+        <div class="tier-card tier-featured">
+          <div class="tier-top">
+            <span class="tier-badge badge-emerald">防止被抢标 · 独家尽调</span>
+            <h3>48h Deal Exclusivity & Coordination Fee</h3>
+            <div class="tier-price mono">$99 <span>/ 单标 48h（约 ¥710）</span></div>
+          </div>
+          <ul class="tier-list">
+            <li>✅ 立即冻结该标的 <strong>48 小时排他尽调权</strong>（暂停他人出价）</li>
+            <li>✅ 触发三方签署《1 页纸快速交割意向单与资产移交清单》</li>
+            <li>✅ 优先协调卖家配合技术复核与 Escrow.com 建单</li>
+            <li>✅ <strong>中标成交 100% 全额抵扣</strong>买方 5% 交割协调费</li>
+            <li>✅ 卖方拒配合或核验数据严重虚假 <strong>100% 原路退款</strong></li>
+          </ul>
+          <button class="btn btn-primary btn-block tier-action-btn" data-sku="exclusivity_99" type="button">
+            发起 $99 48h 排他锁盘
+          </button>
+        </div>
+
+        <!-- Tier 3: $200 -->
+        <div class="tier-card">
+          <div class="tier-top">
+            <span class="tier-badge">高频买手 / Micro-PE</span>
+            <h3>Quarterly Verified Buyer Seat (90-Day)</h3>
+            <div class="tier-price mono">$200 <span>/ 90 天（约 ¥1,450）</span></div>
+          </div>
+          <ul class="tier-list">
+            <li>✅ 90 天内<strong>全盘口所有核验真标</strong>无限次直连解锁</li>
+            <li>✅ 每周 Wave 新标开盘前优先获取脱敏清单</li>
+            <li>✅ 免费使用标准数字资产交割清单与 Escrow 模板</li>
+            <li>✅ 买方成交仅收 <strong>5%</strong> 交割协调费（卖方 0%）</li>
+            <li>✅ 支持先付 $49 验货，72h 内补 $151 升级</li>
+          </ul>
+          <button class="btn btn-outline btn-block tier-action-btn" data-sku="quarter_seat_200" type="button">
+            开通 $200 季度买方席位
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心模块三：15 家真实公开市场估值对标板（100% 免费、0 支付按钮） -->
+  <section id="market-comps" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PUBLIC MARKET COMPS · 100% 免费估值对标（绝不挂载支付按钮）</span>
+          <h2>15 家真实海外公开微 SaaS / AI / 插件市场估值对标板</h2>
+          <p class="section-sub">
+            采集自 TrustMRR、SideProjectors、Flippa、Reddit `r/saasforsale` 及 V2EX 的公开披露挂牌参考数据，仅作市场倍数对标，非本平台官方代理挂牌。
+          </p>
+        </div>
+      </div>
+
+      <div class="comps-banner">
+        <span>💡 想跳过公开站盲猜真假？查看我们通过 <strong>10 分钟实时共享屏幕核验</strong>、支持 48h 直连出价的 Wave 1 实盘标的 →</span>
+        <a href="#live-sprint" class="btn btn-primary btn-sm">去 Wave 1 实盘</a>
+      </div>
+
+      <div class="comps-toolbar">
+        <div class="filter-group" id="compFilters">
+          <button class="filter-btn active" data-cat="ALL" type="button">全部 (15)</button>
+          <button class="filter-btn" data-cat="AI Tool" type="button">AI 垂直工具</button>
+          <button class="filter-btn" data-cat="B2B SaaS" type="button">出海微 SaaS</button>
+          <button class="filter-btn" data-cat="Extension" type="button">浏览器插件</button>
+          <button class="filter-btn" data-cat="Utility Site" type="button">高毛利工具站</button>
+        </div>
+        <div class="sort-box">
+          <label for="compSort">排序：</label>
+          <select id="compSort">
+            <option value="multiple_asc">隐含倍数：由低到高（捡漏视角）</option>
+            <option value="mrr_desc">月营收 MRR：由高到低</option>
+            <option value="asking_asc">参考挂价：由低到高</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comps-table">
+          <thead>
+            <tr>
+              <th>公开项目</th>
+              <th>品类</th>
+              <th>公开参考 MRR</th>
+              <th>公开参考挂价</th>
+              <th>隐含 ARR 倍数</th>
+              <th>核心流量来源与观察</th>
+              <th>数据源状态</th>
+            </tr>
+          </thead>
+          <tbody id="compsTableBody">
+            <!-- 动态渲染自 data/market_comps.json -->
+          </tbody>
+        </table>
+      </div>
+      <p class="legal-note">
+        免责声明：以上 15 条数据基于公开社区/榜单披露资料整理，仅供行业估值倍数参考，不构成任何出售要约或财务建议；如涉及项目方数据更新或移除请求，请联系我们 24 小时内处理。
+      </p>
+    </div>
+  </section>
+
+  <!-- 核心模块四：10 分钟防毒丸验真 + Escrow.com 交割流程 -->
+  <section id="escrow-trust" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">VERIFICATION & SETTLEMENT · 零资金池 · 防毒丸</span>
+          <h2>5 步硬核实盘核验与 Escrow.com 安全交割闭环</h2>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num mono">01</div>
+          <h4>现场刷新支付后台</h4>
+          <p>拒绝静态截图与 Excel。10 分钟 Zoom/腾讯会议现场刷新 Stripe / Lemon Squeezy / Paddle，实查近 6 月净收曲线、退款率（≤5%）与拒付率（≤0.75%）。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num mono">02</div>
+          <h4>自然流量与真实净利核算</h4>
+          <p>现场核对 GA4 / Search Console 自然流量占比，实扣 OpenAI API、云主机与投放账单，一票否决近 2 月断崖暴跌 >35% 与纯买量虚胖盘。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num mono">03</div>
+          <h4>48h 限时集中直连撮合</h4>
+          <p>卖方 0% 佣金且自设保密底价；买方通过 $49 通行证或 $200 席位解锁完整核验录屏直连出价，认准后可用 $99 锁定 48h 排他权。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num mono">04</div>
+          <h4>Escrow.com 14 天验收交割</h4>
+          <p>平台零触碰收购本金。双方在持牌第三方 Escrow.com 托管全款，按 7 项数字资产清单移交域名、源码、云环境与商店主体，验收无误后放款。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">SD</span>
+          <span class="brand-name">SaaSDesk</span>
+        </div>
+        <p class="footer-desc">
+          独立出海数字资产核验展示与双边撮合协调平台。不提供证券经纪或资金托管服务，所有资产交割均通过 Escrow.com 独立完成。
+        </p>
+      </div>
+      <div class="footer-links">
+        <button id="footerSellerBtn" class="link-btn" type="button">卖方 0 佣金提交标的</button>
+        <button id="footerEnterpriseBtn" class="link-btn" type="button">$100K+ 企业并购静态备案</button>
+        <a href="#live-sprint">Wave 1 实盘</a>
+        <a href="#market-comps">15 家估值对标</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 弹窗 1：买方预算分流 + 强制防拒付勾选结账弹窗 -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">VERIFIED BUYER ACCESS · 合规防拒付直连通道</span>
+          <h3 id="checkoutModalTitle">解锁实盘数据室与直连出价通道</h3>
+        </div>
+        <button class="modal-close" data-close="checkoutModal" type="button">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="modal-body">
+        <div class="form-row">
+          <label>选择交易服务项（100% 纯交易驱动，中标全抵佣金）</label>
+          <select id="skuSelect" required>
+            <option value="single_pass_49">$49 (¥350) — 单标实盘验证与卖家直连出价通行证 (Single-Deal Pass)</option>
+            <option value="exclusivity_99">$99 (¥710) — 48 小时排他锁盘与交割协调执行费 (48h Exclusivity)</option>
+            <option value="quarter_seat_200">$200 (¥1,450) — 季度认证买方交易席位 (90-Day Verified Buyer Seat)</option>
+            <option value="upgrade_151">$151 (¥1,090) — 已购 $49 买方 72h 内补差价升级季度席位</option>
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="buyerName">怎么称呼您 *</label>
+            <input id="buyerName" type="text" placeholder="如：Alex / 张工" required />
+          </div>
+          <div class="form-row">
+            <label for="buyerDealCode">目标标的编号</label>
+            <input id="buyerDealCode" type="text" value="#S01" placeholder="如 #S01 或 ALL" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="buyerEmail">接收核验录屏与域名邮箱 *</label>
+            <input id="buyerEmail" type="email" placeholder="name@company.com" required />
+          </div>
+          <div class="form-row">
+            <label for="buyerContact">微信号 / Telegram *</label>
+            <input id="buyerContact" type="text" placeholder="用于 48h 卖家 12h 问答对接" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="buyerBudget">您的可动用收购现金预算区间 *</label>
+          <select id="buyerBudget" required>
+            <option value="">请选择预算区间...</option>
+            <option value="8k_25k">$8,000 – $25,000（微工具 / 插件 / 小 SaaS）</option>
+            <option value="25k_60k">$25,000 – $60,000（成熟出海微 SaaS / AI 产品）</option>
+            <option value="60k_100k">$60,000 – $100,000（单标或多标组合收购）</option>
+            <option value="100k_plus">$100,000 以上（传统中小微企业整体并购 — 自动转静态备案，0 前置费）</option>
+            <option value="under_8k">$8,000 以下（暂观望，先看免费对标表）</option>
+          </select>
+        </div>
+
+        <!-- 选 $100K+ 时自动切换静态备案提示（严格执行红队合规铁律，不收前置门票） -->
+        <div id="enterpriseRedirectBox" class="alert-box alert-info hidden">
+          <strong>$100K+ 成熟企业整体并购专属提示：</strong><br />
+          当前线上子频道专注 $8K–$45K 出海数字资产极速撮合；$100K+ 成熟企业整体并购属于下阶段独立私密机构通道（先验资签 NDA、成交收费、<strong>不收任何前置门票费</strong>）。点击下方按钮仅做 30 秒免费备案，开启后第一时间私发案源。
+        </div>
+
+        <!-- 支付方式与强制防拒付勾选区 -->
+        <div id="paymentComplianceBlock">
+          <div class="form-row">
+            <label>选择支付方式（双轨零摩擦到账）</label>
+            <div class="pay-method-grid">
+              <label class="pay-radio">
+                <input type="radio" name="payMethod" value="stripe" checked />
+                <span>💳 Stripe 国际卡 / Apple Pay (USD)</span>
+              </label>
+              <label class="pay-radio">
+                <input type="radio" name="payMethod" value="cny" />
+                <span>📱 境内对公微信 / 支付宝 (CNY 等值)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="terms-box">
+            <p><strong>交易服务与防拒付条款确认（必须勾选）：</strong></p>
+            <p>1. 本费用为实盘核验数据室解锁、卖家直连出价或 48h 排他锁盘协调服务费，支付后系统即刻向预留邮箱履约开放敏感商业信息，不支持无理由拒付（Chargeback）；若卖方拒配合或核验核心营收严重虚假，经核实全额原路退还。</p>
+            <p>2. 实付 $49 / $99 中标成交后 <strong>100% 全额抵扣</strong>买方 5% 交割协调费；资产本金 <strong>100% 通过独立第三方 Escrow.com</strong> 交割，本平台不触碰本金。</p>
+            <label class="consent-check">
+              <input id="consentCheckbox" type="checkbox" />
+              <span>我已阅读并同意上述即时履约规则、保密义务及 Escrow.com 独立交割声明</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="checkoutFeedback" class="feedback-msg hidden"></div>
+
+        <button id="submitCheckoutBtn" class="btn btn-primary btn-block btn-lg" type="submit" disabled>
+          确认条款并前往安全支付 →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：卖方 0 佣金提交标的弹窗（含毒丸初筛） -->
+  <div id="sellerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">0% SELLER COMMISSION · RESERVE PRICE PROTECTED</span>
+          <h3>卖方 0 佣金申请上盘（约 3 分钟实时屏核）</h3>
+        </div>
+        <button class="modal-close" data-close="sellerModal" type="button">✕</button>
+      </div>
+      <form id="sellerForm" class="modal-body">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>项目名称 / 网址（严格保密不公开）*</label>
+            <input id="sellerProduct" type="text" placeholder="https://yourproduct.com" required />
+          </div>
+          <div class="form-row">
+            <label>资产品类 *</label>
+            <select id="sellerCategory" required>
+              <option value="Micro-SaaS">出海微 SaaS / B2B 工具</option>
+              <option value="AI Tool">AI 垂直工作流工具</option>
+              <option value="Extension">Chrome / Shopify / Figma 插件</option>
+              <option value="Content/Template">高毛利英文内容站 / 模板库</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>近 6 月均 MRR (USD) *</label>
+            <input id="sellerMrr" type="number" min="100" placeholder="如：2200" required />
+          </div>
+          <div class="form-row">
+            <label>期望保密底价 Reserve Price (USD) *</label>
+            <input id="sellerReserve" type="number" min="1000" placeholder="如：30000" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>稳定运营月数 *</label>
+            <input id="sellerAge" type="number" min="1" placeholder="硬门槛 ≥ 6 个月" required />
+          </div>
+          <div class="form-row">
+            <label>联系微信 / Email / Telegram *</label>
+            <input id="sellerContact" type="text" placeholder="用于预约 3 分钟实屏核验" required />
+          </div>
+        </div>
+        <div id="sellerScreenMsg" class="feedback-msg hidden"></div>
+        <button class="btn btn-primary btn-block" type="submit">提交申请 · 锁定 0 佣金名额 →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：$100K+ 企业并购 30 秒静态留资弹窗 -->
+  <div id="enterpriseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">PRIVATE INSTITUTIONAL WAITLIST · 0 前置费用</span>
+          <h3>$100K+ 成熟企业整体并购私密通道备案</h3>
+        </div>
+        <button class="modal-close" data-close="enterpriseModal" type="button">✕</button>
+      </div>
+      <form id="enterpriseForm" class="modal-body">
+        <p class="section-sub" style="margin-bottom:14px;">
+          本通道为独立私密机构渠道（先验资签 NDA、成交后收费、绝不收取任何前置看标门票）。仅需 4 项登记，下阶段开启后第一时间定向推送。
+        </p>
+        <div class="form-row">
+          <label>称呼 *</label>
+          <input id="entName" type="text" required placeholder="如：王总" />
+        </div>
+        <div class="form-row">
+          <label>联系方式（微信 / 邮箱）*</label>
+          <input id="entContact" type="text" required placeholder="微信号或工作邮箱" />
+        </div>
+        <div class="form-row">
+          <label>可动用收购资金量级 *</label>
+          <select id="entBudget" required>
+            <option value="$100K - $300K">$100K – $300K</option>
+            <option value="$300K - $1M">$300K – $1M</option>
+            <option value="$1M+">$1M 以上</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>偏好行业与收购标准 *</label>
+          <input id="entIndustry" type="text" required placeholder="如：跨境 B2B / 垂直软件 / 稳定制造供应链" />
+        </div>
+        <div id="entFeedback" class="feedback-msg hidden"></div>
+        <button class="btn btn-primary btn-block" type="submit">免费登记备案（0 前置费）</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

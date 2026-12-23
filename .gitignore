@@ -1,0 +1,6 @@
+ops/
+xhs_assets/
+.DS_Store
+node_modules/
+.env
+.env.*

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#121824" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="yesGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#07090d"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="24" y="24" width="1152" height="627" rx="20" fill="#0d1119" stroke="#253044" stroke-width="2"/>
+  <circle cx="62" cy="60" r="7" fill="#22c55e"/>
+  <text x="82" y="66" fill="#94a3b8" font-family="Menlo,Monaco,monospace" font-size="17" font-weight="700">LOKA CASHFLOW DESK // FORECAST #002</text>
+  <rect x="820" y="40" width="330" height="40" rx="20" fill="#241b0c" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="985" y="66" text-anchor="middle" fill="#fcd34d" font-family="Menlo,Monaco,monospace" font-size="16" font-weight="700">SETTLES: 2027-01-20</text>
+
+  <text x="56" y="132" fill="#f1f5f9" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="38" font-weight="800">Replit (@amasad): $1B ARR 7-Day Countdown</text>
+  <text x="56" y="170" fill="#94a3b8" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="20">Mid-year ~$525M ARR at $9B Series D (~10x forward) — real cashflow vs VC hype</text>
+
+  <rect x="56" y="206" width="568" height="314" rx="14" fill="#131924" stroke="#253044" stroke-width="1.5"/>
+  
+        <text x="80" y="250" fill="#8c98ad" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="17">Public Baseline</text>
+        <text x="80" y="276" fill="#eef2f8" font-family="Menlo,Monaco,monospace" font-size="19" font-weight="700">Mid-2026 ~$500M-$525M ARR | $9B Valuation</text>
+        <text x="80" y="318" fill="#8c98ad" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="17">Model 2026 Exit ARR Band</text>
+        <text x="80" y="344" fill="#eef2f8" font-family="Menlo,Monaco,monospace" font-size="19" font-weight="700">$820M - $960M (Crosses $1B in Q1 2027)</text>
+        <text x="80" y="386" fill="#8c98ad" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="17">Implied Cashflow Multiple</text>
+        <text x="80" y="412" fill="#eef2f8" font-family="Menlo,Monaco,monospace" font-size="19" font-weight="700">~9.5x - 11x ARR (vs Lovable ~22x / ANT ~23x)</text>
+        <text x="80" y="454" fill="#8c98ad" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="17">Key Takeaway</text>
+        <text x="80" y="480" fill="#eef2f8" font-family="Menlo,Monaco,monospace" font-size="19" font-weight="700">Best risk-adjusted AI coding cashflow multiple</text>
+
+  <rect x="648" y="206" width="496" height="314" rx="14" fill="#131924" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="246" fill="#38bdf8" font-family="Menlo,Monaco,monospace" font-size="16" font-weight="700">LOKA WORLD MODEL CALL</text>
+  <text x="676" y="318" fill="#22c55e" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="64" font-weight="800">38%</text>
+  <text x="835" y="305" fill="#94a3b8" font-family="Menlo,Monaco,monospace" font-size="15">MODEL PROBABILITY</text>
+  <text x="676" y="366" fill="#f1f5f9" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="19" font-weight="700">Officially Crosses $1B ARR Before Dec 31</text>
+
+  <rect x="676" y="392" width="440" height="28" rx="14" fill="#3a1e24"/>
+  <rect x="676" y="392" width="167" height="28" rx="14" fill="url(#yesGrad)"/>
+  <text x="676" y="446" fill="#86efac" font-family="Menlo,Monaco,monospace" font-size="16" font-weight="700">YES 38%</text>
+  <text x="1116" y="446" text-anchor="end" fill="#fca5a5" font-family="Menlo,Monaco,monospace" font-size="16" font-weight="700">Q1 2027 62%</text>
+  <text x="676" y="492" fill="#94a3b8" font-family="Menlo,Monaco,monospace" font-size="14">Publicly Timestamped · Zero Deleted Calls</text>
+
+  <line x1="56" y1="554" x2="1144" y2="554" stroke="#253044" stroke-width="1.5"/>
+  <text x="56" y="586" fill="#cbd5e1" font-family="Menlo,Monaco,monospace" font-size="15">Logged: 2026-12-24  |  Audit Source: Replit Official / Verified Press  |  Ledger #002</text>
+  <text x="56" y="618" fill="#64748b" font-family="Menlo,Monaco,monospace" font-size="13">Independent research forecast for model calibration only. Not financial advice or an offer of securities.</text>
+</svg>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealCashflow X-Ray — Real Net Cashflow vs Fake MRR for AI SaaS</title>
+  <meta name="description" content="TrustMRR checks gross MRR. We calculate real net cashflow after LLM API bills, GPU costs, and monthly churn — plus fair exit value vs non-dilutive 12-month cashflow advance." />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --card: #10141e;
+      --card2: #161c2a;
+      --border: #252f42;
+      --text: #eef2f8;
+      --muted: #8b97ad;
+      --green: #22c55e;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+    a { color: var(--cyan); text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,10,15,0.92); backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 58px; gap: 12px; }
+    .logo { font-family: var(--mono); font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .nav-r { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+    .lang-btn {
+      background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 11px; border-radius: 8px; cursor: pointer; font-family: var(--mono); font-size: 12px;
+    }
+
+    .hero { padding: 40px 0 28px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 11px; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid rgba(239,68,68,0.45); background: rgba(239,68,68,0.1); color: #fca5a5;
+    }
+    h1 { font-size: clamp(26px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.025em; margin: 14px 0 12px; max-width: 900px; }
+    .hero p { color: var(--muted); max-width: 780px; font-size: 15px; }
+
+    /* X-Ray Tool */
+    .sec { padding: 34px 0; border-bottom: 1px solid var(--border); }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .tool-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .panel h2 { font-size: 18px; margin-bottom: 14px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field label strong { color: var(--text); font-family: var(--mono); }
+    .field input[type="text"], .field input[type="number"], .field select {
+      width: 100%; background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 14px;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+    /* Result Card Preview */
+    .res-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .grade {
+      font-family: var(--mono); font-size: 28px; font-weight: 900; padding: 6px 16px;
+      border-radius: 10px; border: 2px solid var(--green); color: var(--green); background: rgba(34,197,94,0.08);
+    }
+    .grade.B { border-color: var(--amber); color: var(--amber); background: rgba(245,158,11,0.08); }
+    .grade.C { border-color: var(--red); color: var(--red); background: rgba(239,68,68,0.1); }
+    .big-num { font-family: var(--mono); font-size: 34px; font-weight: 800; line-height: 1.1; }
+    .dual-val { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    @media (max-width: 560px) { .dual-val { grid-template-columns: 1fr; } }
+    .val-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .val-box .k { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .val-box .v { font-family: var(--mono); font-size: 21px; font-weight: 800; margin-top: 5px; }
+    .val-box .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .breakdown { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+    .b-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+    .b-row:last-child { border-bottom: none; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      padding: 10px 15px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); background: var(--card2); color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.primary { background: var(--cyan); color: #05131c; border-color: var(--cyan); }
+    .btn.green { background: var(--green); color: #04190c; border-color: var(--green); }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+
+    /* Table */
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; justify-content: space-between; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fpill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-size: 12px; cursor: pointer; font-family: var(--mono);
+    }
+    .fpill.active { border-color: var(--cyan); color: var(--cyan); background: rgba(56,189,248,0.1); }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 920px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; background: var(--card2); cursor: pointer; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .mono { font-family: var(--mono); }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .tag.Ap, .tag.A { background: rgba(34,197,94,0.14); color: #86efac; }
+    .tag.B { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .tag.C { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    .truth { color: var(--muted); font-size: 12px; max-width: 280px; }
+
+    /* Quick intake modal / drawer */
+    .intake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .intake-grid { grid-template-columns: 1fr; } }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #111827; border: 1px solid var(--green);
+      color: #86efac; padding: 12px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 50;
+    }
+    footer { padding: 28px 0 46px; color: var(--muted); font-size: 12px; }
+    canvas#cardCanvas { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>RealCashflow X-Ray</span>
+      </div>
+      <div class="nav-r">
+        <a href="#xray" data-en="30s X-Ray" data-zh="30秒照妖镜">30s X-Ray</a>
+        <a href="#bench" data-en="30 AI Benchmark" data-zh="30家AI打假榜">30 AI Benchmark</a>
+        <a href="#submit" data-en="0% Fee Listing" data-zh="0费用上盘/询价">0% Fee Listing</a>
+        <a href="./index.html" data-en="Exit Board ↗" data-zh="整站盘口 ↗">Exit Board ↗</a>
+        <button class="lang-btn" id="langBtn">中文 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge" data-en="REAL NET CASHFLOW ≠ GROSS MRR SCREENSHOTS" data-zh="别只看毛收入 MRR 截图，扣完 API 和流失率才是真钱">REAL NET CASHFLOW ≠ GROSS MRR SCREENSHOTS</span>
+      <h1 data-en="How much cash does that “$10K MRR” AI app actually keep?" data-zh="号称月入 $10K MRR 的 AI 产品，扣完 API 和流失率到底剩多少钱？">How much cash does that “$10K MRR” AI app actually keep?</h1>
+      <p data-en="Public MRR boards only verify top-line Stripe charges. After 40–60% LLM/GPU bills, payment fees, and 25–45% monthly churn, half of AI wrappers trade under 1.5x SDE — while lean tools print 85%+ net margins. Run a 30-second X-Ray below or compare 30 real public AI apps." data-zh="市面上很多榜单只验 Stripe 毛流水。但买家真正怕的是 AI 套壳：扣掉 40%–60% 的 OpenAI/GPU 算力账单、退款和 30%+ 月流失率后，很多项目几乎不赚钱。30 秒测出真实净现金流与「整盘卖 vs 不稀释折现」双轨公允价，下方附 30 个真实公开 AI 产品拆解榜。">Public MRR boards only verify top-line Stripe charges. After 40–60% LLM/GPU bills, payment fees, and 25–45% monthly churn, half of AI wrappers trade under 1.5x SDE — while lean tools print 85%+ net margins. Run a 30-second X-Ray below or compare 30 real public AI apps.</p>
+    </section>
+
+    <section id="xray" class="sec">
+      <div class="tool-grid">
+        <div class="panel">
+          <h2 data-en="1. Plug in your numbers (30s, zero login)" data-zh="1. 填入核心指标（免登录，30 秒出结果）">1. Plug in your numbers (30s, zero login)</h2>
+          <div class="field">
+            <label><span data-en="Product Name (optional for card)" data-zh="产品名称（可选，用于生成卡片）">Product Name (optional for card)</span></label>
+            <input id="inName" type="text" value="My AI SaaS" placeholder="e.g. Podscan, AudioPen..." />
+          </div>
+          <div class="field">
+            <label><span data-en="Monthly Gross Revenue (MRR, USD)" data-zh="公开月毛收入 (MRR, USD)">Monthly Gross Revenue (MRR, USD)</span><strong id="lblMrr">$10,000</strong></label>
+            <input id="inMrr" type="number" value="10000" min="200" step="500" />
+          </div>
+          <div class="field">
+            <label><span data-en="LLM API / GPU / Infra Spend (% of MRR)" data-zh="LLM API / GPU 算力成本占比 (%)">LLM API / GPU / Infra Spend (% of MRR)</span><strong id="lblApi">28%</strong></label>
+            <input id="inApi" type="range" min="2" max="75" value="28" />
+          </div>
+          <div class="field">
+            <label><span data-en="Monthly Logo Churn (%)" data-zh="月客户流失率 Churn (%)">Monthly Logo Churn (%)</span><strong id="lblChurn">14%</strong></label>
+            <input id="inChurn" type="range" min="1" max="55" value="14" />
+          </div>
+          <div class="field">
+            <label><span data-en="Traffic & Acquisition Dependency" data-zh="主要流量与获客结构">Traffic & Acquisition Dependency</span></label>
+            <select id="inTraffic">
+              <option value="organic">Organic SEO / Word-of-Mouth / B2B Direct (+0.6x multiple)</option>
+              <option value="mixed" selected>Mixed Paid + Content / Build-in-Public (Base multiple)</option>
+              <option value="viral">Viral TikTok/X Spikes or Single Ad Channel (-0.7x discount)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="res-top">
+            <div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--muted);" data-en="ESTIMATED REAL NET CASHFLOW / MO" data-zh="估算真实可支配月净现金流">ESTIMATED REAL NET CASHFLOW / MO</div>
+              <div class="big-num" id="outNet">$6,400<span style="font-size:15px;color:var(--muted);font-weight:500;"> / mo</span></div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="outVerdict">64% real net margin · Solid cashflow asset</div>
+            </div>
+            <div class="grade" id="outGrade">A</div>
+          </div>
+
+          <div class="dual-val">
+            <div class="val-box">
+              <div class="k" data-en="Track 1 · Fair Full-Exit Value" data-zh="轨 1 · 整盘出售公允参考价">Track 1 · Fair Full-Exit Value</div>
+              <div class="v" id="outExit" style="color:var(--cyan);">$184K – $246K</div>
+              <div class="s" id="outMult">2.4x – 3.2x Annual Net Cashflow (SDE)</div>
+            </div>
+            <div class="val-box">
+              <div class="k" data-en="Track 2 · Non-Dilutive 12m Cashflow" data-zh="轨 2 · 不卖公司 12 月现金流参考折现">Track 2 · Non-Dilutive 12m Cashflow</div>
+              <div class="v" id="outAdv" style="color:var(--green);">$18,400 – $24,000</div>
+              <div class="s" data-en="20% of next 12m net flow · 0% equity diluted" data-zh="仅出让未来 12 月 20% 流水 · 0% 股权稀释">20% of next 12m net flow · 0% equity diluted</div>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="b-row"><span style="color:var(--muted);" data-en="Gross MRR" data-zh="表面月毛收入">Gross MRR</span><span class="mono" id="bkGross">$10,000</span></div>
+            <div class="b-row"><span style="color:var(--muted);" data-en="Est. LLM API / GPU Bills" data-zh="扣除 API / GPU 算力账单">Est. LLM API / GPU Bills</span><span class="mono" style="color:#fca5a5;" id="bkApi">-$2,800</span></div>
+            <div class="b-row"><span style="color:var(--muted);" data-en="Payment Fees + Refunds + Support (~8%)" data-zh="支付通道 + 退款 + 基础运维 (~8%)">Payment Fees + Refunds + Support (~8%)</span><span class="mono" style="color:#fca5a5;" id="bkFees">-$800</span></div>
+            <div class="b-row"><span style="color:var(--muted);" data-en="Churn-Adjusted Implied Customer Lifespan" data-zh="按流失率折算平均客户生命周期">Churn-Adjusted Implied Customer Lifespan</span><span class="mono" id="bkLife">7.1 months</span></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" id="btnPng" data-en="⬇ Download 1200×675 X-Ray Card (PNG)" data-zh="⬇ 导出高清诊断卡片 (PNG 可晒图)">⬇ Download 1200×675 X-Ray Card (PNG)</button>
+            <a class="btn" id="btnTweet" target="_blank" rel="noopener" data-en="Post Result on X ↗" data-zh="一键发到 X ↗">Post Result on X ↗</a>
+            <a class="btn green" href="#submit" data-en="0% Fee Anonymous Listing →" data-zh="0 前置费匿名挂牌 / 询价 →">0% Fee Anonymous Listing →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bench" class="sec">
+      <div style="margin-bottom:18px;">
+        <h2 style="font-size:22px;margin-bottom:6px;" data-en="30 Public AI Products: Headline MRR vs Estimated Real Net Cashflow" data-zh="30 个真实公开 AI 产品：表面 MRR vs 估算真实净现金流基准榜">30 Public AI Products: Headline MRR vs Estimated Real Net Cashflow</h2>
+        <p style="color:var(--muted);font-size:14px;" data-en="Built from publicly disclosed revenue (TrustMRR, Latka, founder posts) adjusted by category API/GPU unit economics and benchmark churn. Click column headers to sort." data-zh="基于 TrustMRR、Latka 及创始人公开披露的真实营收，结合各品类算力/API 成本与流失率模型估算。点击表头可排序（声明：算力与流失率为公开模型估算基准，仅供参考）。">Built from publicly disclosed revenue (TrustMRR, Latka, founder posts) adjusted by category API/GPU unit economics and benchmark churn. Click column headers to sort.</p>
+      </div>
+
+      <div class="controls">
+        <div class="filter-pills" id="filterPills">
+          <button class="fpill active" data-filter="ALL">All (30)</button>
+          <button class="fpill" data-filter="A+">A+ Cash Machines</button>
+          <button class="fpill" data-filter="A">A Solid</button>
+          <button class="fpill" data-filter="B">B Compute-Heavy</button>
+          <button class="fpill" data-filter="C">C Wrapper Risk</button>
+        </div>
+        <select id="sortSelect" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+          <option value="margin_desc">Sort: Highest Real Net Margin</option>
+          <option value="api_desc">Sort: Highest API/GPU Burn %</option>
+          <option value="mrr_desc">Sort: Highest Reported MRR</option>
+          <option value="net_desc">Sort: Highest Real Net Cashflow</option>
+        </select>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>Headline MRR</th>
+              <th>Est. API/GPU</th>
+              <th>Est. Churn</th>
+              <th>Real Net / Mo</th>
+              <th>Grade</th>
+              <th>Est. Exit Value</th>
+              <th>12m Non-Dilutive</th>
+              <th>Reality Check</th>
+            </tr>
+          </thead>
+          <tbody id="benchBody">
+            <tr><td colspan="10" style="text-align:center;color:var(--muted);padding:26px;">Loading 30 public AI benchmarks...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="submit" class="sec">
+      <div class="intake-grid">
+        <div class="panel">
+          <span class="tag Ap">FOR FOUNDERS · 0% UPFRONT FEE</span>
+          <h2 style="margin:10px 0 8px;" data-en="Want a real offer (Full Exit or Non-Dilutive Cashflow)?" data-zh="想拿真实买家报价（整盘快出 / 不稀释现金流）？">Want a real offer (Full Exit or Non-Dilutive Cashflow)?</h2>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:14px;" data-en="Zero listing fee. Zero public URL leak. Leave your WeChat / Telegram / Email and rough numbers — we do a 3-min screen-share check and bring vetted buyers." data-zh="0 挂牌费、不公开域名、不收前置费用。填 30 秒脱敏信息留微信 / Telegram / 邮箱，3 分钟实屏核验后直接推给已验证买方。">Zero listing fee. Zero public URL leak. Leave your WeChat / Telegram / Email and rough numbers — we do a 3-min screen-share check and bring vetted buyers.</p>
+          <div class="field"><input id="sProd" type="text" placeholder="Product URL or niche (anonymous OK)" /></div>
+          <div class="field"><input id="sMetrics" type="text" placeholder="MRR & rough net margin (e.g. $2.5k MRR, 75% margin)" /></div>
+          <div class="field">
+            <select id="sIntent">
+              <option value="Full Exit (Sell 100%)">Track 1: Full Exit (Sell 100%, 0% seller commission)</option>
+              <option value="Non-Dilutive Cashflow (Keep Equity)">Track 2: Non-Dilutive Cashflow Advance (Keep 100% equity)</option>
+              <option value="Open to Both">Open to comparing both offers</option>
+            </select>
+          </div>
+          <div class="field"><input id="sContact" type="text" placeholder="WeChat / Telegram / X / Email" /></div>
+          <button class="btn green" id="btnSellerSubmit" data-en="Generate Instant Intake & Send →" data-zh="生成脱敏核验卡并直连 →">Generate Instant Intake & Send →</button>
+        </div>
+
+        <div class="panel">
+          <span class="tag B">FOR BUYERS · VERIFIED NET CASHFLOW ONLY</span>
+          <h2 style="margin:10px 0 8px;" data-en="Post a Buy-Box & get verified deals before public listing" data-zh="发求购条件，抢先拿实屏核验高净利真标">Post a Buy-Box & get verified deals before public listing</h2>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:14px;" data-en="Tired of fake Stripe screenshots and bloated AI wrappers? Tell us your budget & target payback. We only send deals verified live on screen-share." data-zh="受够了 P 图流水和算力亏钱的 AI 套壳？写下你的预算和偏好，我们只推做过实屏核验、算清 API 真实净利的标的。">Tired of fake Stripe screenshots and bloated AI wrappers? Tell us your budget & target payback. We only send deals verified live on screen-share.</p>
+          <div class="field">
+            <select id="bBudget">
+              <option value="$1K – $8K (Fast 48h flip / micro-tool)">$1K – $8K (¥7K–¥58K Fast micro-tool buyout)</option>
+              <option value="$8K – $35K (Profitable micro-SaaS)">$8K – $35K (¥60K–¥250K Profitable micro-SaaS)</option>
+              <option value="$35K – $250K+ (B2B AI / Micro-PE / Cashflow)">$35K – $250K+ (Micro-PE / B2B Cashflow Deals)</option>
+            </select>
+          </div>
+          <div class="field"><input id="bPref" type="text" placeholder="Preferred niche (e.g. Chrome ext, B2B SaaS, AdSense tool)" /></div>
+          <div class="field"><input id="bContact" type="text" placeholder="WeChat / Telegram / WhatsApp / Email" /></div>
+          <button class="btn primary" id="btnBuyerSubmit" data-en="Submit Buy-Box & Copy Direct Ping →" data-zh="提交求购单并一键直连 →">Submit Buy-Box & Copy Direct Ping →</button>
+          <p style="color:var(--muted);font-size:12px;margin-top:10px;">Direct desk: <a href="mailto:connect@loka.cash">connect@loka.cash</a> · X: <a href="https://x.com/RealCashflowAI" target="_blank">@RealCashflowAI</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Disclaimer: Benchmark table figures combine publicly reported revenue with modeled category API/GPU and churn estimates for educational & comparison purposes only. Founders may submit read-only API proof to override estimates with verified numbers. Nothing on this site is investment advice or a public securities offering.
+    </footer>
+  </main>
+
+  <canvas id="cardCanvas" width="1200" height="675"></canvas>
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    let lang = 'en';
+    let benchmarkData = [];
+    let currentFilter = 'ALL';
+
+    function fmtK(n) {
+      if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+      if (n >= 10000) return '$' + Math.round(n / 1000) + 'K';
+      if (n >= 1000) return '$' + (n / 1000).toFixed(1) + 'K';
+      return '$' + Math.round(n).toLocaleString();
+    }
+
+    function calcXray() {
+      const name = (document.getElementById('inName').value || 'My AI SaaS').trim();
+      const mrr = Math.max(100, Number(document.getElementById('inMrr').value || 0));
+      const apiPct = Number(document.getElementById('inApi').value || 25);
+      const churnPct = Number(document.getElementById('inChurn').value || 10);
+      const traffic = document.getElementById('inTraffic').value;
+
+      const apiCost = Math.round(mrr * apiPct / 100);
+      const feeCost = Math.round(mrr * 0.08);
+      const netMo = Math.max(0, mrr - apiCost - feeCost);
+      const netMargin = Math.round((netMo / mrr) * 100);
+      const lifespan = (100 / Math.max(1, churnPct)).toFixed(1);
+
+      let baseLow = 2.2, baseHigh = 3.2;
+      if (churnPct <= 6 && netMargin >= 75) { baseLow = 3.2; baseHigh = 4.4; }
+      else if (churnPct <= 12 && netMargin >= 60) { baseLow = 2.4; baseHigh = 3.4; }
+      else if (churnPct >= 25 || netMargin < 40) { baseLow = 0.9; baseHigh = 1.6; }
+      else { baseLow = 1.6; baseHigh = 2.4; }
+
+      if (traffic === 'organic') { baseLow += 0.5; baseHigh += 0.6; }
+      if (traffic === 'viral') { baseLow = Math.max(0.6, baseLow - 0.6); baseHigh = Math.max(1.2, baseHigh - 0.7); }
+
+      const annualNet = netMo * 12;
+      const exitLow = Math.round(annualNet * baseLow);
+      const exitHigh = Math.round(annualNet * baseHigh);
+      const advLow = Math.round(annualNet * 0.20 * 0.78);
+      const advHigh = Math.round(annualNet * 0.20 * 0.88);
+
+      let grade = 'A', verdict = '';
+      if (netMargin >= 78 && churnPct <= 8) {
+        grade = 'A+';
+        verdict = lang === 'zh' ? `${netMargin}% 真实净利率 · 顶级印钞机资产` : `${netMargin}% real net margin · Cash machine`;
+      } else if (netMargin >= 60 && churnPct <= 15) {
+        grade = 'A';
+        verdict = lang === 'zh' ? `${netMargin}% 真实净利率 · 健康可交易现金流` : `${netMargin}% real net margin · Solid cashflow asset`;
+      } else if (netMargin >= 40 && churnPct <= 25) {
+        grade = 'B';
+        verdict = lang === 'zh' ? `${netMargin}% 真实净利率 · 算力/流失偏高，估值打折` : `${netMargin}% real net margin · Compute/churn drag`;
+      } else {
+        grade = 'C';
+        verdict = lang === 'zh' ? `${netMargin}% 真实净利率 · 典型 AI 套壳风险区` : `${netMargin}% real net margin · Thin AI wrapper risk`;
+      }
+
+      document.getElementById('lblMrr').textContent = '$' + mrr.toLocaleString();
+      document.getElementById('lblApi').textContent = apiPct + '%';
+      document.getElementById('lblChurn').textContent = churnPct + '%';
+      document.getElementById('outNet').innerHTML = `$${netMo.toLocaleString()}<span style="font-size:15px;color:var(--muted);font-weight:500;"> / mo</span>`;
+      document.getElementById('outVerdict').textContent = verdict;
+
+      const gEl = document.getElementById('outGrade');
+      gEl.textContent = grade;
+      gEl.className = 'grade ' + (grade === 'A+' ? 'A' : grade);
+
+      document.getElementById('outExit').textContent = `${fmtK(exitLow)} – ${fmtK(exitHigh)}`;
+      document.getElementById('outMult').textContent = `${baseLow.toFixed(1)}x – ${baseHigh.toFixed(1)}x Annual Net Cashflow (SDE)`;
+      document.getElementById('outAdv').textContent = `${fmtK(advLow)} – ${fmtK(advHigh)}`;
+      document.getElementById('bkGross').textContent = '$' + mrr.toLocaleString();
+      document.getElementById('bkApi').textContent = '-$' + apiCost.toLocaleString();
+      document.getElementById('bkFees').textContent = '-$' + feeCost.toLocaleString();
+      document.getElementById('bkLife').textContent = lifespan + (lang === 'zh' ? ' 个月' : ' months');
+
+      const tweetText = `ran our numbers on RealCashflow X-Ray (${name}): $${mrr.toLocaleString()} MRR -> $${netMo.toLocaleString()}/mo real net cashflow (${netMargin}% margin after ${apiPct}% API bills, ${churnPct}% churn). Grade ${grade}, est exit ${fmtK(exitLow)}-${fmtK(exitHigh)}.`;
+      document.getElementById('btnTweet').href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+
+      window.__lastXray = { name, mrr, apiPct, churnPct, netMo, netMargin, grade, exitLow, exitHigh, advLow, advHigh, baseLow, baseHigh };
+    }
+
+    function downloadPngCard() {
+      const s = window.__lastXray;
+      if (!s) return;
+      const c = document.getElementById('cardCanvas');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#070a0f'; ctx.fillRect(0, 0, 1200, 675);
+      ctx.strokeStyle = '#141c2b'; ctx.lineWidth = 1;
+      for (let x = 0; x < 1200; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 675); ctx.stroke(); }
+      for (let y = 0; y < 675; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke(); }
+
+      ctx.fillStyle = '#0f141e'; ctx.strokeStyle = '#253147'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(28, 28, 1144, 619, 20); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8'; ctx.font = '700 18px Menlo, monospace';
+      ctx.fillText('REALCASHFLOW X-RAY // NET CASHFLOW DIAGNOSTIC CARD', 64, 78);
+
+      ctx.fillStyle = '#eef2f8'; ctx.font = '800 42px -apple-system, sans-serif';
+      ctx.fillText(s.name.slice(0, 28), 64, 145);
+      ctx.fillStyle = '#8b97ad'; ctx.font = '500 22px -apple-system, sans-serif';
+      ctx.fillText(`Headline MRR: $${s.mrr.toLocaleString()}  |  API/GPU: ${s.apiPct}%  |  Monthly Churn: ${s.churnPct}%`, 64, 186);
+
+      // Grade box
+      const gColor = s.grade.startsWith('A') ? '#22c55e' : (s.grade === 'B' ? '#f59e0b' : '#ef4444');
+      ctx.fillStyle = '#161c2a'; ctx.strokeStyle = gColor; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(960, 64, 170, 130, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#8b97ad'; ctx.font = '700 15px Menlo, monospace'; ctx.fillText('GRADE', 1018, 100);
+      ctx.fillStyle = gColor; ctx.font = '900 62px Menlo, monospace'; ctx.fillText(s.grade, s.grade.length > 1 ? 1005 : 1025, 166);
+
+      // 3 boxes
+      const boxes = [
+        ['REAL NET CASHFLOW / MO', `$${s.netMo.toLocaleString()}`, `${s.netMargin}% net margin after API & fees`, gColor],
+        ['FAIR FULL-EXIT VALUE', `${fmtK(s.exitLow)} - ${fmtK(s.exitHigh)}`, `${s.baseLow.toFixed(1)}x - ${s.baseHigh.toFixed(1)}x Annual SDE`, '#38bdf8'],
+        ['12M NON-DILUTIVE ADVANCE', `${fmtK(s.advLow)} - ${fmtK(s.advHigh)}`, '20% future revenue share · 0% equity', '#22c55e']
+      ];
+      boxes.forEach((b, i) => {
+        const bx = 64 + i * 364;
+        ctx.fillStyle = '#151b28'; ctx.strokeStyle = '#253147'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(bx, 236, 344, 240, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#8b97ad'; ctx.font = '700 14px Menlo, monospace'; ctx.fillText(b[0], bx + 24, 282);
+        ctx.fillStyle = b[3]; ctx.font = '800 34px Menlo, monospace'; ctx.fillText(b[1], bx + 24, 360);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '500 17px -apple-system, sans-serif'; ctx.fillText(b[2], bx + 24, 424);
+      });
+
+      ctx.strokeStyle = '#253147'; ctx.beginPath(); ctx.moveTo(64, 540); ctx.lineTo(1136, 540); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '700 18px Menlo, monospace';
+      ctx.fillText('Run yours in 30s: yinghe-cmyk.github.io/saasdesk-deal-sprint/xray.html', 64, 588);
+      ctx.fillStyle = '#64748b'; ctx.font = '500 14px Menlo, monospace';
+      ctx.fillText('Model estimate for benchmark & comparison only. Connect read-only API for verified badge.', 64, 618);
+
+      const link = document.createElement('a');
+      link.download = `realcashflow-xray-${s.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+      showToast(lang === 'zh' ? '高清诊断卡片 PNG 已下载，可直接发 X / 即刻 / 小红书！' : 'PNG card downloaded — ready to share!');
+    }
+
+    function renderBench() {
+      const sortBy = document.getElementById('sortSelect').value;
+      let rows = benchmarkData.slice();
+      if (currentFilter !== 'ALL') rows = rows.filter(r => r.health_grade === currentFilter);
+      rows.sort((a, b) => {
+        if (sortBy === 'margin_desc') return b.est_net_margin_pct - a.est_net_margin_pct;
+        if (sortBy === 'api_desc') return b.est_api_gpu_pct - a.est_api_gpu_pct;
+        if (sortBy === 'mrr_desc') return b.reported_mrr_usd - a.reported_mrr_usd;
+        return b.real_net_cashflow_mo - a.real_net_cashflow_mo;
+      });
+      const tbody = document.getElementById('benchBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">No items in this filter.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((r, idx) => {
+        const gc = r.health_grade === 'A+' ? 'Ap' : r.health_grade;
+        const truthObj = r.one_line_truth || {};
+        const truth = lang === 'zh' ? (truthObj.truth_zh || truthObj.truth_en || '') : (truthObj.truth_en || truthObj.truth_zh || '');
+        return `<tr>
+          <td class="mono" style="color:var(--muted);">${idx + 1}</td>
+          <td><strong>${r.name}</strong><div style="font-size:11px;color:var(--muted);">${r.category} · ${r.data_source}</div></td>
+          <td class="mono">$${Number(r.reported_mrr_usd).toLocaleString()}</td>
+          <td class="mono" style="color:${r.est_api_gpu_pct >= 35 ? '#fca5a5' : '#cbd5e1'};">${r.est_api_gpu_pct}%</td>
+          <td class="mono" style="color:${r.est_monthly_churn_pct >= 20 ? '#fca5a5' : '#cbd5e1'};">${r.est_monthly_churn_pct}%</td>
+          <td class="mono" style="color:#86efac;font-weight:700;">$${Number(r.real_net_cashflow_mo).toLocaleString()} <span style="color:var(--muted);font-weight:400;">(${r.est_net_margin_pct}%)</span></td>
+          <td><span class="tag ${gc}">${r.health_grade}</span></td>
+          <td class="mono">${r.est_exit_val_range}</td>
+          <td class="mono" style="color:var(--cyan);">${r.est_12m_cashflow_advance}</td>
+          <td class="truth">${truth}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'zh' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(lang === 'zh' ? 'data-zh' : 'data-en');
+      });
+      calcXray();
+      renderBench();
+    }
+
+    document.getElementById('langBtn').addEventListener('click', toggleLang);
+    ['inName','inMrr','inApi','inChurn','inTraffic'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcXray);
+      document.getElementById(id).addEventListener('change', calcXray);
+    });
+    document.getElementById('btnPng').addEventListener('click', downloadPngCard);
+    document.getElementById('sortSelect').addEventListener('change', renderBench);
+    document.querySelectorAll('.fpill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.fpill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderBench();
+      });
+    });
+
+    document.getElementById('btnSellerSubmit').addEventListener('click', () => {
+      const p = document.getElementById('sProd').value || 'Anonymous AI SaaS';
+      const m = document.getElementById('sMetrics').value || 'See X-Ray estimate';
+      const i = document.getElementById('sIntent').value;
+      const c = document.getElementById('sContact').value || '(add contact)';
+      const summary = `[Founder Intake] Product: ${p} | Metrics: ${m} | Goal: ${i} | Contact: ${c}`;
+      navigator.clipboard?.writeText(summary).catch(()=>{});
+      showToast(lang === 'zh' ? '已复制脱敏核验卡，正打开直连邮件…' : 'Copied intake card — opening direct mail...');
+      window.location.href = `mailto:connect@loka.cash?subject=${encodeURIComponent('RealCashflow Founder Intake: ' + p)}&body=${encodeURIComponent(summary)}`;
+    });
+
+    document.getElementById('btnBuyerSubmit').addEventListener('click', () => {
+      const b = document.getElementById('bBudget').value;
+      const p = document.getElementById('bPref').value || 'High-margin AI/Micro-SaaS';
+      const c = document.getElementById('bContact').value || '(add contact)';
+      const summary = `[Buyer Buy-Box] Budget: ${b} | Niche: ${p} | Contact: ${c}`;
+      navigator.clipboard?.writeText(summary).catch(()=>{});
+      showToast(lang === 'zh' ? '已复制求购单，正打开直连邮件…' : 'Copied Buy-Box — opening direct mail...');
+      window.location.href = `mailto:connect@loka.cash?subject=${encodeURIComponent('RealCashflow Buyer Buy-Box: ' + b)}&body=${encodeURIComponent(summary)}`;
+    });
+
+    fetch('./data/ai_xray_30.json')
+      .then(r => r.json())
+      .then(d => { benchmarkData = d; renderBench(); })
+      .catch(() => { document.getElementById('benchBody').innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Benchmark JSON syncing...</td></tr>'; });
+
+    calcXray();
+  </script>
+</body>
+</html>

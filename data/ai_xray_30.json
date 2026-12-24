@@ -1,0 +1,572 @@
+[
+  {
+    "id": 1,
+    "name": "TypingMind",
+    "category": "AI Coding",
+    "reported_mrr_usd": 138000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 0,
+    "est_monthly_churn_pct": 4,
+    "est_net_margin_pct": 90,
+    "real_net_cashflow_mo": 124200,
+    "health_grade": "A+",
+    "sde_multiple_range": "3.8x - 4.8x SDE",
+    "est_exit_val_range": "$5.66M - $7.15M",
+    "est_12m_cashflow_advance": "~$253K",
+    "one_line_truth": {
+      "truth_en": "BYOK is the ultimate cheat code: users pay OpenAI and Anthropic, Tony keeps 90% cash margin.",
+      "truth_zh": "BYOK 是 AI 时代最强外挂：用户自己给模型厂交算力税，创始人稳拿 90% 纯现金。"
+    }
+  },
+  {
+    "id": 2,
+    "name": "PDF.ai",
+    "category": "AI Writing",
+    "reported_mrr_usd": 108000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 11,
+    "est_monthly_churn_pct": 8,
+    "est_net_margin_pct": 79,
+    "real_net_cashflow_mo": 85320,
+    "health_grade": "A",
+    "sde_multiple_range": "3.2x - 4.0x SDE",
+    "est_exit_val_range": "$3.28M - $4.10M",
+    "est_12m_cashflow_advance": "~$168K",
+    "one_line_truth": {
+      "truth_en": "An exact-match domain plus cheap RAG tokens beats $10M of VC ad spend every day of the week.",
+      "truth_zh": "一个顶级精准域名加上白菜价 RAG 算力，把靠烧钱买量的 VC 竞品按在地上摩擦。"
+    }
+  },
+  {
+    "id": 3,
+    "name": "BoltAI",
+    "category": "AI Coding",
+    "reported_mrr_usd": 22000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 0,
+    "est_monthly_churn_pct": 5,
+    "est_net_margin_pct": 91,
+    "real_net_cashflow_mo": 20020,
+    "health_grade": "A+",
+    "sde_multiple_range": "3.5x - 4.4x SDE",
+    "est_exit_val_range": "$841K - $1.06M",
+    "est_12m_cashflow_advance": "~$41K",
+    "one_line_truth": {
+      "truth_en": "Native macOS shell, zero inference bill, pure software gross margin that SaaS buyers actually pay up for.",
+      "truth_zh": "原生 macOS 客户端零算力账单，这才是并购买家愿意给高倍数的纯软件毛利。"
+    }
+  },
+  {
+    "id": 4,
+    "name": "AudioPen",
+    "category": "AI Audio",
+    "reported_mrr_usd": 18000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 7,
+    "est_monthly_churn_pct": 6,
+    "est_net_margin_pct": 84,
+    "real_net_cashflow_mo": 15120,
+    "health_grade": "A+",
+    "sde_multiple_range": "3.4x - 4.3x SDE",
+    "est_exit_val_range": "$617K - $780K",
+    "est_12m_cashflow_advance": "~$31K",
+    "one_line_truth": {
+      "truth_en": "Whisper plus short text cleanup costs pennies per user, turning a 12-hour weekend app into an ATM.",
+      "truth_zh": "语音转文字加短文本整理单客成本几分钱，周末 12 小时写的小工具硬生生跑成提款机。"
+    }
+  },
+  {
+    "id": 5,
+    "name": "SiteGPT",
+    "category": "AI Support",
+    "reported_mrr_usd": 16000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 10,
+    "est_monthly_churn_pct": 6,
+    "est_net_margin_pct": 81,
+    "real_net_cashflow_mo": 12960,
+    "health_grade": "A",
+    "sde_multiple_range": "3.2x - 4.0x SDE",
+    "est_exit_val_range": "$498K - $622K",
+    "est_12m_cashflow_advance": "~$26K",
+    "one_line_truth": {
+      "truth_en": "Fifty free SEO mini-tools feed sticky B2B support buyers with near-zero CAC and tame token bills.",
+      "truth_zh": "靠 50 个免费 SEO 小工具白嫖 B2B 获客，客服嵌入粘性高、Token 账单极克制。"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Podsqueeze",
+    "category": "AI Audio",
+    "reported_mrr_usd": 16000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 11,
+    "est_monthly_churn_pct": 7,
+    "est_net_margin_pct": 78,
+    "real_net_cashflow_mo": 12480,
+    "health_grade": "A",
+    "sde_multiple_range": "3.0x - 3.8x SDE",
+    "est_exit_val_range": "$449K - $569K",
+    "est_12m_cashflow_advance": "~$25K",
+    "one_line_truth": {
+      "truth_en": "Podcasters publish every week like clockwork, and transcribing audio into text stays dirt cheap.",
+      "truth_zh": "播客主每周雷打不动要发节目，纯音频转文案算力极低，是标准的小而美复购池。"
+    }
+  },
+  {
+    "id": 7,
+    "name": "isMalicious",
+    "category": "AI Coding",
+    "reported_mrr_usd": 2350,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 4,
+    "est_monthly_churn_pct": 3,
+    "est_net_margin_pct": 88,
+    "real_net_cashflow_mo": 2068,
+    "health_grade": "A+",
+    "sde_multiple_range": "3.4x - 4.2x SDE",
+    "est_exit_val_range": "$84K - $104K",
+    "est_12m_cashflow_advance": "~$4.2K",
+    "one_line_truth": {
+      "truth_en": "Boring B2B security feeds with MCP support rarely churn and barely touch GPU compute.",
+      "truth_zh": "无聊但刚需的 B2B 威胁情报加 MCP 接口，客户几乎不退订，算力成本低到忽略不计。"
+    }
+  },
+  {
+    "id": 8,
+    "name": "CanvasNinja",
+    "category": "Chrome Ext",
+    "reported_mrr_usd": 2156,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 5,
+    "est_monthly_churn_pct": 8,
+    "est_net_margin_pct": 86,
+    "real_net_cashflow_mo": 1854,
+    "health_grade": "A",
+    "sde_multiple_range": "2.8x - 3.6x SDE",
+    "est_exit_val_range": "$62K - $80K",
+    "est_12m_cashflow_advance": "~$3.6K",
+    "one_line_truth": {
+      "truth_en": "Tiny Chrome extension with organic distribution prints cash, though platform policy risk caps the multiple.",
+      "truth_zh": "轻量 Chrome 插件靠自然流量净赚 86%，唯一压估值倍数的就是平台封杀风险。"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Podcasts To Text",
+    "category": "AI Audio",
+    "reported_mrr_usd": 1400,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 9,
+    "est_monthly_churn_pct": 7,
+    "est_net_margin_pct": 82,
+    "real_net_cashflow_mo": 1148,
+    "health_grade": "A+",
+    "sde_multiple_range": "3.2x - 4.0x SDE",
+    "est_exit_val_range": "$44K - $55K",
+    "est_12m_cashflow_advance": "~$2.3K",
+    "one_line_truth": {
+      "truth_en": "Small MRR, huge margin: a lean single-purpose utility that actually nets more than bloated $5K wrappers.",
+      "truth_zh": "体量虽小但极其抗打，这种单点刚需工具落袋的真钱比很多 5K MRR 的重套壳还多。"
+    }
+  },
+  {
+    "id": 10,
+    "name": "AI Toolbox",
+    "category": "Chrome Ext",
+    "reported_mrr_usd": 1161,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 0,
+    "est_monthly_churn_pct": 5,
+    "est_net_margin_pct": 92,
+    "real_net_cashflow_mo": 1068,
+    "health_grade": "A+",
+    "sde_multiple_range": "3.4x - 4.2x SDE",
+    "est_exit_val_range": "$44K - $54K",
+    "est_12m_cashflow_advance": "~$2.2K",
+    "one_line_truth": {
+      "truth_en": "Selling folders and search on top of someone else's LLM web UI means 0% API bill and 92% pure profit.",
+      "truth_zh": "寄生在官方大模型网页版上卖文件夹和搜索，零 API 成本直接锁死 92% 暴利。"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Chatbase",
+    "category": "AI Support",
+    "reported_mrr_usd": 863000,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 22,
+    "est_monthly_churn_pct": 7,
+    "est_net_margin_pct": 62,
+    "real_net_cashflow_mo": 535060,
+    "health_grade": "B",
+    "sde_multiple_range": "2.6x - 3.4x SDE",
+    "est_exit_val_range": "$16.69M - $21.83M",
+    "est_12m_cashflow_advance": "~$963K",
+    "one_line_truth": {
+      "truth_en": "Real enterprise scale and low churn, but multi-turn agent loops and growing headcount keep margins grounded.",
+      "truth_zh": "B2B 体量和留存都很扎实，但多轮 Agent 推理消耗与团队扩张把净利稳稳压在六成出头。"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Submagic",
+    "category": "AI Video",
+    "reported_mrr_usd": 667000,
+    "data_source": "Latka / Public",
+    "est_api_gpu_pct": 26,
+    "est_monthly_churn_pct": 13,
+    "est_net_margin_pct": 51,
+    "real_net_cashflow_mo": 340170,
+    "health_grade": "B",
+    "sde_multiple_range": "2.0x - 2.8x SDE",
+    "est_exit_val_range": "$8.16M - $11.43M",
+    "est_12m_cashflow_advance": "~$612K",
+    "one_line_truth": {
+      "truth_en": "Massive top-line growth fueled by affiliates, while cloud video rendering and creator payouts split the pie in half.",
+      "truth_zh": "靠网红分销把营收干到八百万刀年化，但云端视频渲染和高额分佣直接切走近半利润。"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Outrank.so",
+    "category": "AI SEO",
+    "reported_mrr_usd": 250000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 16,
+    "est_monthly_churn_pct": 12,
+    "est_net_margin_pct": 54,
+    "real_net_cashflow_mo": 135000,
+    "health_grade": "B",
+    "sde_multiple_range": "2.0x - 2.8x SDE",
+    "est_exit_val_range": "$3.24M - $4.54M",
+    "est_12m_cashflow_advance": "~$243K",
+    "one_line_truth": {
+      "truth_en": "Fast affiliate-driven SEO rocket, but SERP data costs, 30% rev-share, and Google algorithm anxiety cap margins.",
+      "truth_zh": "SEO 爆品增速惊人，但搜索引擎接口、三成分销佣金外加谷歌算法焦虑让净利停在五成半。"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Castmagic",
+    "category": "AI Audio",
+    "reported_mrr_usd": 125000,
+    "data_source": "Latka / Public",
+    "est_api_gpu_pct": 21,
+    "est_monthly_churn_pct": 9,
+    "est_net_margin_pct": 63,
+    "real_net_cashflow_mo": 78750,
+    "health_grade": "B",
+    "sde_multiple_range": "2.4x - 3.2x SDE",
+    "est_exit_val_range": "$2.27M - $3.02M",
+    "est_12m_cashflow_advance": "~$142K",
+    "one_line_truth": {
+      "truth_en": "Solid agency workflow lock-in, though heavy multi-prompt audio pipelines chew through more tokens than a simple wrapper.",
+      "truth_zh": "切中播客机构工作流留存不错，只是长音频外加几十条并行 Prompt 让算力账单并不轻。"
+    }
+  },
+  {
+    "id": 15,
+    "name": "Photo AI",
+    "category": "AI Image",
+    "reported_mrr_usd": 118000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 26,
+    "est_monthly_churn_pct": 13,
+    "est_net_margin_pct": 64,
+    "real_net_cashflow_mo": 75520,
+    "health_grade": "B",
+    "sde_multiple_range": "2.0x - 2.8x SDE",
+    "est_exit_val_range": "$1.81M - $2.54M",
+    "est_12m_cashflow_advance": "~$136K",
+    "one_line_truth": {
+      "truth_en": "Zero-employee discipline saves the P&L, but GPU training bills and novelty churn keep it below classic SaaS margins.",
+      "truth_zh": "一人公司零人力成本救了利润表，但显卡微调账单和猎奇用户流失还是让它够不着传统 SaaS 净利。"
+    }
+  },
+  {
+    "id": 16,
+    "name": "Magai",
+    "category": "AI Writing",
+    "reported_mrr_usd": 95000,
+    "data_source": "Founder X Public",
+    "est_api_gpu_pct": 32,
+    "est_monthly_churn_pct": 10,
+    "est_net_margin_pct": 52,
+    "real_net_cashflow_mo": 49400,
+    "health_grade": "B",
+    "sde_multiple_range": "2.1x - 2.9x SDE",
+    "est_exit_val_range": "$1.24M - $1.72M",
+    "est_12m_cashflow_advance": "~$89K",
+    "one_line_truth": {
+      "truth_en": "All-you-can-eat multi-model hubs love casual users and quietly bleed whenever a power user hits Claude all day.",
+      "truth_zh": "多模型聚合订阅靠轻度用户赚钱，一旦重度用户整天狂刷顶级模型，API 账单立刻反噬毛利。"
+    }
+  },
+  {
+    "id": 17,
+    "name": "Supergrow",
+    "category": "AI Writing",
+    "reported_mrr_usd": 79479,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 15,
+    "est_monthly_churn_pct": 11,
+    "est_net_margin_pct": 68,
+    "real_net_cashflow_mo": 54046,
+    "health_grade": "B",
+    "sde_multiple_range": "2.2x - 3.0x SDE",
+    "est_exit_val_range": "$1.43M - $1.95M",
+    "est_12m_cashflow_advance": "~$97K",
+    "one_line_truth": {
+      "truth_en": "Healthy cash flow for a LinkedIn ghostwriting SaaS, held back mainly by creator churn when posting habits fade.",
+      "truth_zh": "领英代写工具现金流很健康，主要天花板在于博主三分钟热度一过就会顺手退订。"
+    }
+  },
+  {
+    "id": 18,
+    "name": "SEObot",
+    "category": "AI SEO",
+    "reported_mrr_usd": 42000,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 19,
+    "est_monthly_churn_pct": 11,
+    "est_net_margin_pct": 67,
+    "real_net_cashflow_mo": 28140,
+    "health_grade": "B",
+    "sde_multiple_range": "2.2x - 3.0x SDE",
+    "est_exit_val_range": "$743K - $1.01M",
+    "est_12m_cashflow_advance": "~$51K",
+    "one_line_truth": {
+      "truth_en": "Strong solo-founder unit economics, though automated image gen plus SERP scraping keeps infra far from free.",
+      "truth_zh": "独立开发者操盘的扎实利润，但自动配图加全网搜索抓取让底层算力成本省不下来。"
+    }
+  },
+  {
+    "id": 19,
+    "name": "Based Labs",
+    "category": "AI Video",
+    "reported_mrr_usd": 28500,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 34,
+    "est_monthly_churn_pct": 14,
+    "est_net_margin_pct": 49,
+    "real_net_cashflow_mo": 13965,
+    "health_grade": "B",
+    "sde_multiple_range": "1.7x - 2.4x SDE",
+    "est_exit_val_range": "$285K - $402K",
+    "est_12m_cashflow_advance": "~$25K",
+    "one_line_truth": {
+      "truth_en": "Video generation playgrounds look slick on X, yet GPU inference takes a third off the top before you even pay rent.",
+      "truth_zh": "AI 视频生成平台在推特上很吸睛，但还没算其他开销，显卡推理就已经先扒走三分之一营收。"
+    }
+  },
+  {
+    "id": 20,
+    "name": "Formula Bot",
+    "category": "AI Coding",
+    "reported_mrr_usd": 26000,
+    "data_source": "IndieHackers / Public",
+    "est_api_gpu_pct": 18,
+    "est_monthly_churn_pct": 10,
+    "est_net_margin_pct": 68,
+    "real_net_cashflow_mo": 17680,
+    "health_grade": "B",
+    "sde_multiple_range": "2.4x - 3.2x SDE",
+    "est_exit_val_range": "$509K - $679K",
+    "est_12m_cashflow_advance": "~$32K",
+    "one_line_truth": {
+      "truth_en": "Smart pivot from viral Excel gimmick to data analyst workbench, trading pure margin for real B2B staying power.",
+      "truth_zh": "从爆款 Excel 公式成功转型数据分析工作台，让渡一点算力毛利换来了真正的企业留存。"
+    }
+  },
+  {
+    "id": 21,
+    "name": "StoryShort.ai",
+    "category": "AI Video",
+    "reported_mrr_usd": 21600,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 33,
+    "est_monthly_churn_pct": 15,
+    "est_net_margin_pct": 48,
+    "real_net_cashflow_mo": 10368,
+    "health_grade": "B",
+    "sde_multiple_range": "1.6x - 2.3x SDE",
+    "est_exit_val_range": "$199K - $286K",
+    "est_12m_cashflow_advance": "~$19K",
+    "one_line_truth": {
+      "truth_en": "Chaining LLM, TTS, image gen, and video render means four API vendors get paid before the founder sees a dime.",
+      "truth_zh": "文案、配音、生图、渲染四家 API 串成一条链，创始人还没分钱，上游算力厂先吃饱一轮。"
+    }
+  },
+  {
+    "id": 22,
+    "name": "Screenshot to Code",
+    "category": "AI Coding",
+    "reported_mrr_usd": 4100,
+    "data_source": "TrustMRR",
+    "est_api_gpu_pct": 29,
+    "est_monthly_churn_pct": 14,
+    "est_net_margin_pct": 58,
+    "real_net_cashflow_mo": 2378,
+    "health_grade": "B",
+    "sde_multiple_range": "1.8x - 2.5x SDE",
+    "est_exit_val_range": "$51K - $71K",
+    "est_12m_cashflow_advance": "~$4.3K",
+    "one_line_truth": {
+      "truth_en": "Vision inputs plus giant frontend code outputs eat tokens fast, and most devs only need it for two weeks per project.",
+      "truth_zh": "多模态识图加长代码输出极烧 Token，而且程序员切完页面往往两周就退订。"
+    }
+  },
+  {
+    "id": 23,
+    "name": "Arcads",
+    "category": "AI Video",
+    "reported_mrr_usd": 846000,
+    "data_source": "Latka / Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 44,
+    "est_monthly_churn_pct": 19,
+    "est_net_margin_pct": 34,
+    "real_net_cashflow_mo": 287640,
+    "health_grade": "C",
+    "sde_multiple_range": "1.2x - 1.8x SDE",
+    "est_exit_val_range": "$4.14M - $6.21M",
+    "est_12m_cashflow_advance": "~$414K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: AI UGC video ad tools print loud MRR, but lip-sync GPUs and ad-fatigue churn carve cashflow to a third.",
+      "truth_zh": "模型基准视角：AI 口播广告工具表面 MRR 极炸裂，但数字人显卡和投手高流失会把真实净现金切到只剩三分之一。"
+    }
+  },
+  {
+    "id": 24,
+    "name": "Crayo AI",
+    "category": "AI Video",
+    "reported_mrr_usd": 600000,
+    "data_source": "Founder X Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 42,
+    "est_monthly_churn_pct": 26,
+    "est_net_margin_pct": 31,
+    "real_net_cashflow_mo": 186000,
+    "health_grade": "C",
+    "sde_multiple_range": "1.0x - 1.6x SDE",
+    "est_exit_val_range": "$2.23M - $3.57M",
+    "est_12m_cashflow_advance": "~$268K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: viral TikTok clip mills run on a relentless acquisition treadmill, heavy rendering bills plus side-hustle churn.",
+      "truth_zh": "模型基准视角：TikTok 爆款切片赛道是典型的获客跑步机，高昂云渲染叠加副业党月月退订。"
+    }
+  },
+  {
+    "id": 25,
+    "name": "HeadshotPro",
+    "category": "AI Image",
+    "reported_mrr_usd": 260000,
+    "data_source": "Founder X Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 35,
+    "est_monthly_churn_pct": 38,
+    "est_net_margin_pct": 38,
+    "real_net_cashflow_mo": 98800,
+    "health_grade": "C",
+    "sde_multiple_range": "1.0x - 1.5x SDE",
+    "est_exit_val_range": "$1.19M - $1.78M",
+    "est_12m_cashflow_advance": "~$142K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: great cash business, not true MRR. Nobody re-buys a LinkedIn headshot next month, and every pack burns fresh LoRA GPUs.",
+      "truth_zh": "模型基准视角：是好生意但不是真 MRR，没人下个月再拍一次领英头像，每单还得重烧显卡训练 LoRA。"
+    }
+  },
+  {
+    "id": 26,
+    "name": "StealthGPT",
+    "category": "AI Writing",
+    "reported_mrr_usd": 190000,
+    "data_source": "Founder X Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 36,
+    "est_monthly_churn_pct": 28,
+    "est_net_margin_pct": 35,
+    "real_net_cashflow_mo": 66500,
+    "health_grade": "C",
+    "sde_multiple_range": "1.0x - 1.5x SDE",
+    "est_exit_val_range": "$798K - $1.20M",
+    "est_12m_cashflow_advance": "~$96K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: multi-pass rewriting triples token spend, and revenue falls off a cliff the day finals week ends.",
+      "truth_zh": "模型基准视角：多轮降重改写让 Token 成本翻倍，期末考一结束学生群体瞬间集体退订。"
+    }
+  },
+  {
+    "id": 27,
+    "name": "AutoShorts.ai",
+    "category": "AI Video",
+    "reported_mrr_usd": 100000,
+    "data_source": "Founder X Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 46,
+    "est_monthly_churn_pct": 24,
+    "est_net_margin_pct": 33,
+    "real_net_cashflow_mo": 33000,
+    "health_grade": "C",
+    "sde_multiple_range": "1.0x - 1.5x SDE",
+    "est_exit_val_range": "$396K - $594K",
+    "est_12m_cashflow_advance": "~$48K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: daily automated videos burn four APIs non-stop until users cancel after their faceless channel stalls at 200 views.",
+      "truth_zh": "模型基准视角：日更无人短视频天天连烧四家 API，用户频道卡在 200 播放量后立马跑路。"
+    }
+  },
+  {
+    "id": 28,
+    "name": "Interior AI",
+    "category": "AI Image",
+    "reported_mrr_usd": 21000,
+    "data_source": "Founder X Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 38,
+    "est_monthly_churn_pct": 32,
+    "est_net_margin_pct": 37,
+    "real_net_cashflow_mo": 7770,
+    "health_grade": "C",
+    "sde_multiple_range": "1.0x - 1.5x SDE",
+    "est_exit_val_range": "$93K - $140K",
+    "est_12m_cashflow_advance": "~$11K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: textbook one-shot remodel churn. Homeowners blast 200 GPU renders in one weekend and cancel before month two.",
+      "truth_zh": "模型基准视角：教科书级一次性装修需求，房主一个周末狂刷 200 张显卡渲染图，次月直接退订。"
+    }
+  },
+  {
+    "id": 29,
+    "name": "Podscan",
+    "category": "AI Audio",
+    "reported_mrr_usd": 6000,
+    "data_source": "Founder X Public (Est. Model Benchmark)",
+    "est_api_gpu_pct": 55,
+    "est_monthly_churn_pct": 15,
+    "est_net_margin_pct": 22,
+    "real_net_cashflow_mo": 1320,
+    "health_grade": "C",
+    "sde_multiple_range": "0.9x - 1.4x SDE",
+    "est_exit_val_range": "$14K - $22K",
+    "est_12m_cashflow_advance": "~$1.9K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: even the founder openly logged how 24/7 Whisper GPU transcription fleets devour early MRR before enterprise scale arrives.",
+      "truth_zh": "模型基准视角：连创始人自己都公开复盘过，全天候播客转写 GPU 集群在起量前会吃掉绝大部分早期 MRR。"
+    }
+  },
+  {
+    "id": 30,
+    "name": "FlowShorts",
+    "category": "AI Video",
+    "reported_mrr_usd": 1700,
+    "data_source": "TrustMRR (Est. Model Benchmark)",
+    "est_api_gpu_pct": 48,
+    "est_monthly_churn_pct": 25,
+    "est_net_margin_pct": 29,
+    "real_net_cashflow_mo": 493,
+    "health_grade": "C",
+    "sde_multiple_range": "0.8x - 1.3x SDE",
+    "est_exit_val_range": "$4.7K - $7.7K",
+    "est_12m_cashflow_advance": "~$0.7K",
+    "one_line_truth": {
+      "truth_en": "Benchmark view: running a full Flask/Celery AI video stack at $1.7K MRR leaves fixed GPU/API floors eating almost the whole paycheck.",
+      "truth_zh": "模型基准视角：在 1.7K MRR 体量下硬扛全套 AI 视频渲染管线，固定算力与 API 底薪几乎吃光利润。"
+    }
+  }
+]

@@ -1,29 +1,36 @@
 [
   {
-    "dealCode": "#S01",
-    "isSamplePlaceholder": true,
-    "titleZH": "出海 AI 生产力 Chrome 浏览器插件（样板展示 · 待替换首家核验真标）",
-    "titleEN": "AI Productivity Chrome Extension (Sample Slot · Replacing with Verified #1)",
-    "assetTypeZH": "浏览器插件",
-    "assetTypeEN": "Chrome Extension",
-    "status": "OPEN",
-    "verifiedMrrUsd": 2400,
-    "netProfitUsd": 2040,
-    "netMarginPct": 85,
-    "askingRange": "$34,000 – $42,000",
-    "impliedMultiple": "1.4x – 1.7x 年净利",
-    "trafficMixZH": "71% Chrome 商店自然搜索 / 21% Google SEO / 8% 直接访问（0 付费投放）",
-    "trafficMixEN": "71% Chrome Web Store Organic / 21% SEO / 8% Direct (0 Paid Ads)",
-    "ageMonths": 14,
-    "refundRatePct": 1.1,
+    "dealCode": "LOKA-LIVE-01",
+    "isSamplePlaceholder": false,
+    "titleZH": "【已双实屏核验】美国市场高净利 EdTech Chrome 插件（卖方已授权上线）",
+    "titleEN": "[Dual Screen-Verified] US-Audience High-Margin Chrome Extension (Seller Authorized Live)",
+    "assetTypeZH": "Chrome 浏览器插件（双后台实屏验真）",
+    "assetTypeEN": "Chrome Extension (Dual Screen-Verified)",
+    "status": "VERIFIED LIVE",
+    "verifiedMrrUsd": 1995,
+    "netProfitUsd": 1715,
+    "netMarginPct": 86,
+    "askingRange": "$40,000（卖方底价）",
+    "impliedMultiple": "1.67x 近季年化净流水 / 2.35x 圣诞淡季实时 ARR",
+    "trafficMixZH": "100% Chrome 商店自然增长（近90天 3,400 次安装 +114.5% · 美国用户占 71% · 0 付费投放）",
+    "trafficMixEN": "100% Chrome Web Store Organic (3,400 installs/90d +114.5% · 71% US WAU · 0 Paid Ads)",
+    "ageMonths": 6,
+    "refundRatePct": 0.57,
     "disputeRatePct": 0.0,
-    "techStack": "TypeScript + Next.js + Supabase + OpenAI API",
-    "weeklyOpsHours": "2.5h / 周",
-    "reasonForSaleZH": "创始开发者全职加入新团队，无精力继续增长运营，寻求整体安全移交",
-    "reasonForSaleEN": "Founder joined a new full-time team; seeking clean full asset handover",
-    "verificationBadge": "10 分钟 Stripe + GA4 实时录屏核验模板",
+    "techStack": "Chrome Extension (MV3) + Stripe Subscriptions (GBP) · 持续更新至 v1.1.2",
+    "weeklyOpsHours": "< 2h / 周",
+    "reasonForSaleZH": "卖方专注其他项目，已授权匿名挂牌并通过 Stripe + Chrome 商店双录屏核验，支持 Escrow.com 托管过户（卖方 0% / 买方 3%）",
+    "reasonForSaleEN": "Founder focusing on other ventures; authorized anonymous live listing with audited Stripe + Chrome Web Store recordings; Escrow.com closing (0% seller / 3% buyer)",
+    "verificationBadge": "✅ 2026-12-26 已完成 Stripe 后台 + Chrome 商店后台双实屏录屏核验",
     "unlockedCount": 0,
-    "mrrHistory": [1820, 1980, 2120, 2260, 2380, 2490]
+    "mrrHistory": [
+      360,
+      420,
+      1150,
+      1580,
+      1660,
+      1420
+    ]
   },
   {
     "dealCode": "#S02",
@@ -49,6 +56,13 @@
     "reasonForSaleEN": "Solo founder focusing on new venture; includes 14-day async transition support",
     "verificationBadge": "10 分钟 Lemon Squeezy + Plausible 实时录屏核验模板",
     "unlockedCount": 0,
-    "mrrHistory": [1320, 1410, 1490, 1520, 1590, 1610]
+    "mrrHistory": [
+      1320,
+      1410,
+      1490,
+      1520,
+      1590,
+      1610
+    ]
   }
 ]
